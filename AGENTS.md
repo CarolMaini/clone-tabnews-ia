@@ -43,6 +43,7 @@ When dependencies or framework APIs change, update the lockfile through npm and 
 - Use `npm run lint:fix` to apply safe ESLint fixes, then review the resulting changes.
 - Run `npm run format` to format project files with Prettier and `npm run format:check` to verify formatting.
 - Keep formatting and linting as separate checks; run both when validating code changes.
+- The Husky pre-commit hook uses lint-staged to run ESLint and Prettier on staged source files; review and include any automatic fixes.
 
 ## Working conventions
 
