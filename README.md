@@ -39,7 +39,18 @@ As ferramentas e tecnologias efetivamente utilizadas serão documentadas junto a
 
 ## Testes
 
-Execute `npm test` para gerar o build de produção, iniciar o servidor e verificar se a home responde com HTTP 200 e exibe “Em Construção”, e se um endereço inexistente responde com HTTP 404. O comando encerra o servidor ao finalizar os testes.
+Inicie o PostgreSQL com `docker compose up -d` e execute `npm test` para gerar o build de produção e rodar os testes E2E contra o servidor e o banco reais. Os testes verificam a home, um endereço inexistente e a rota de status. O comando encerra o servidor ao finalizar os testes.
+
+## Banco de dados local
+
+O PostgreSQL 19.0 pode ser executado localmente em um container Docker. Copie `.env.development.example` para `.env.development`, defina uma senha local em `POSTGRES_PASSWORD` e em `DATABASE_URL`, e inicie o serviço:
+
+```bash
+cp .env.development.example .env.development
+docker compose up -d
+```
+
+O serviço fica disponível em `localhost:5432`. Os dados são preservados no volume `postgres_data` mesmo ao parar o container com `docker compose down`. Para apagar o banco local e o volume, use `docker compose down -v`.
 
 ## Sobre o projeto
 

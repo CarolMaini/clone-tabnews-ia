@@ -50,6 +50,22 @@ jobs:
   production-tests:
     name: Testes de produção
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgres://tabnews_dev:ci_password@localhost:5432/tabnews_dev
+    services:
+      postgres:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: tabnews_dev
+          POSTGRES_PASSWORD: ci_password
+          POSTGRES_DB: tabnews_dev
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tabnews_dev -d tabnews_dev"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Baixar o código

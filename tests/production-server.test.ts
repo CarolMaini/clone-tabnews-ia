@@ -1,11 +1,37 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { createServer } from "node:net";
 import { join } from "node:path";
+import { loadEnvConfig } from "@next/env";
+import { Pool } from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 let server: ChildProcess | undefined;
 let serverOutput = "";
 let baseUrl: string;
+let databasePool: Pool | undefined;
+
+function loadDevelopmentEnvironment() {
+  const nodeEnv = process.env.NODE_ENV;
+  Reflect.set(process.env, "NODE_ENV", "development");
+
+  try {
+    loadEnvConfig(process.cwd(), true, console, true);
+  } finally {
+    if (nodeEnv === undefined) {
+      Reflect.deleteProperty(process.env, "NODE_ENV");
+    } else {
+      Reflect.set(process.env, "NODE_ENV", nodeEnv);
+    }
+  }
+
+  if (!process.env.DATABASE_URL) {
+    throw new Error(
+      "Defina DATABASE_URL em .env.development e inicie o PostgreSQL com docker compose up -d.",
+    );
+  }
+
+  return process.env.DATABASE_URL;
+}
 
 async function getAvailablePort() {
   return new Promise<number>((resolve, reject) => {
@@ -33,6 +59,11 @@ async function getAvailablePort() {
 
 describe("servidor de produção", () => {
   beforeAll(async () => {
+    databasePool = new Pool({
+      connectionString: loadDevelopmentEnvironment(),
+    });
+    await databasePool.query("SELECT 1");
+
     const port = await getAvailablePort();
     baseUrl = `http://127.0.0.1:${port}`;
     server = spawn(
@@ -47,7 +78,11 @@ describe("servidor de produção", () => {
       ],
       {
         cwd: process.cwd(),
-        env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
+        env: {
+          ...process.env,
+          NODE_ENV: "production",
+          NEXT_TELEMETRY_DISABLED: "1",
+        },
         stdio: ["ignore", "pipe", "pipe"],
       },
     );
@@ -85,15 +120,15 @@ describe("servidor de produção", () => {
   }, 35_000);
 
   afterAll(async () => {
-    if (!server || server.exitCode !== null || server.signalCode !== null) {
-      return;
+    if (server && server.exitCode === null && server.signalCode === null) {
+      const exited = new Promise<void>((resolve) => {
+        server?.once("exit", () => resolve());
+      });
+      server.kill("SIGTERM");
+      await exited;
     }
 
-    const exited = new Promise<void>((resolve) => {
-      server?.once("exit", () => resolve());
-    });
-    server.kill("SIGTERM");
-    await exited;
+    await databasePool?.end();
   });
 
   it("responde 200 na home e mostra Em Construção", async () => {
@@ -107,5 +142,40 @@ describe("servidor de produção", () => {
     const response = await fetch(`${baseUrl}/endereco-inexistente-para-teste`);
 
     expect(response.status).toBe(404);
+  });
+
+  it("retorna o horário atual e o status real do PostgreSQL", async () => {
+    const requestStartedAt = Date.now();
+    const response = await fetch(`${baseUrl}/api/v1/status`);
+    const responseReceivedAt = Date.now();
+
+    expect(response.status).toBe(200);
+
+    const body = await response.json();
+    const database = body.dependencies.database;
+    const updatedAt = new Date(body.updated_at);
+
+    if (!databasePool) {
+      throw new Error("A conexão de teste com o PostgreSQL não foi iniciada.");
+    }
+
+    const { rows } = await databasePool.query<{
+      version: string;
+      max_connections: number;
+      opened_connections: number;
+    }>(`
+      SELECT
+        current_setting('server_version') AS version,
+        current_setting('max_connections')::integer AS max_connections,
+        count(*)::integer AS opened_connections
+      FROM pg_stat_activity
+      WHERE datname = current_database()
+    `);
+
+    expect(updatedAt.toISOString()).toBe(body.updated_at);
+    expect(updatedAt.getTime()).toBeGreaterThanOrEqual(requestStartedAt);
+    expect(updatedAt.getTime()).toBeLessThanOrEqual(responseReceivedAt);
+    expect(database).toEqual(rows[0]);
+    expect(database.version).toMatch(/^19\.0(?:\s|$)/);
   });
 });
