@@ -37,6 +37,13 @@ Use the Next.js App Router conventions: folders define route segments, `page.tsx
 
 When dependencies or framework APIs change, update the lockfile through npm and validate the resulting build.
 
+## Code quality and formatting
+
+- Run `npm run lint` to check code with ESLint and the Next.js Core Web Vitals and TypeScript rules.
+- Use `npm run lint:fix` to apply safe ESLint fixes, then review the resulting changes.
+- Run `npm run format` to format project files with Prettier and `npm run format:check` to verify formatting.
+- Keep formatting and linting as separate checks; run both when validating code changes.
+
 ## Working conventions
 
 - Make small, focused, complete changes.

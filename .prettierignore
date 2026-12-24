@@ -1,0 +1,8 @@
+.agents/
+.next/
+build/
+node_modules/
+next-env.d.ts
+out/
+package-lock.json
+tsconfig.tsbuildinfo

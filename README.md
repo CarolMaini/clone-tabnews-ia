@@ -54,4 +54,4 @@ Este é um repositório educacional e experimental. O objetivo não é apenas re
 
 ---
 
-*Repositório em evolução, acompanhando o progresso dos estudos.*
+_Repositório em evolução, acompanhando o progresso dos estudos._
