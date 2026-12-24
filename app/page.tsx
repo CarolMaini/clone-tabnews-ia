@@ -5,7 +5,7 @@ export default function Home() {
     <main className="construction-page">
       <ConfettiEffect />
       <section className="construction-card" aria-labelledby="page-title">
-        <p className="eyebrow">TabNews · Em Construçã</p>
+        <p className="eyebrow">TabNews · Em Construção</p>
         <h1 id="page-title">Estamos em construção</h1>
         <p className="message">
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
