@@ -9,8 +9,8 @@ export default function Home() {
         <h1 id="page-title">Estamos em construção</h1>
         <p className="message">
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
-          internet para quem trabalhar com tecnologia e pprecisa consum,ir
-          conteudos com valor concreto
+          internet para quem trabalha com tecnologia e precisa consumir
+          conteúdos com valor concreto.
         </p>
         <a
           className="official-link"

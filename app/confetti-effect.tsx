@@ -1,7 +1,12 @@
 "use client";
 
-import Confetti from "react-confetti";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+
+const Confetti = dynamic(
+  () => import("react-confetti").then((module) => module.default),
+  { ssr: false },
+);
 
 export default function ConfettiEffect() {
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });

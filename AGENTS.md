@@ -71,8 +71,30 @@ Because dependencies are ignored and may be reinstalled, prefer the documentatio
 ## AI-assisted workflow
 
 - Understand the request and inspect the relevant code before editing.
+- Before starting a React, Next.js or performance task, check `.agents/skills/` for a relevant installed skill and read the matching `SKILL.md` before implementation.
+- When applicable, apply the skill's instructions and its linked rule files; do not rely only on general framework knowledge.
+- If a skill is listed in `.agents/skills/` but is not available through the skill loader, read it directly from the workspace and state that it was applied from the local file.
+- Re-check available skills whenever the task type changes (for example, from React UI work to GitHub or browser automation).
 - Separate durable repository conventions from session-specific observations.
 - Keep session-specific progress, decisions, and temporary plans out of this file.
 - Review generated code for correctness, security, maintainability, and unintended behavior.
 - Use the repository's own conventions and documentation instead of assuming patterns from another project.
 - If requirements are ambiguous and affect implementation behavior, ask before making a significant assumption.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
