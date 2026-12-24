@@ -1,1 +1,57 @@
-# clone-tabnews-ia
+# Clone TabNews IA
+
+Repositório de estudos e experimentações em desenvolvimento de software com inteligência artificial, criado durante o curso **IA para Quem Programa de Verdade**, de [Filipe Deschamps](https://curso.dev/).
+
+A proposta é acompanhar a formação na prática, registrar aprendizados e explorar como ferramentas e conceitos de IA podem apoiar o desenvolvimento de software — mantendo o foco em compreender, avaliar e validar o código produzido.
+
+## Objetivos
+
+- Aplicar os conceitos apresentados ao longo do curso.
+- Experimentar ferramentas de desenvolvimento assistido por IA e agentes de codificação.
+- Entender fundamentos e limitações dos modelos de linguagem (LLMs).
+- Aprimorar o uso de contexto, instruções e documentação em projetos.
+- Explorar práticas de segurança, testes, revisão e validação de código.
+- Registrar descobertas, dificuldades e evolução técnica durante os estudos.
+
+## Conteúdo e aprendizados
+
+Este repositório será atualizado conforme o avanço no curso. Entre os temas estudados e experimentados estão:
+
+- **Agentes de codificação:** interação com ferramentas como Claude Code e Codex.
+- **Fundamentos de LLMs:** contexto, janela de contexto, estado e não determinismo.
+- **Instruções e extensibilidade:** arquivos `AGENTS.md`, Skills e MCP.
+- **Qualidade e segurança:** guardrails, linting, hooks, testes e permissões.
+- **Engenharia de contexto:** especificações, organização de contexto, subagentes e orquestração.
+- **Execução e autonomia:** sandboxing, mutation testing, delegação e observabilidade.
+
+> Os tópicos acima representam o escopo de aprendizado. Os exemplos, códigos e anotações serão adicionados à medida que forem desenvolvidos.
+
+## Tecnologias e conceitos
+
+- Inteligência Artificial e LLMs
+- Agentes de codificação
+- Engenharia de contexto
+- Desenvolvimento de software
+- Testes e qualidade de código
+- MCP (Model Context Protocol)
+
+As ferramentas e tecnologias efetivamente utilizadas serão documentadas junto aos exercícios e experimentos correspondentes.
+
+## Sobre o projeto
+
+Este é um repositório educacional e experimental. O objetivo não é apenas registrar código gerado com IA, mas desenvolver senso crítico para entender as decisões, revisar resultados e utilizar essas ferramentas de forma consciente no processo de engenharia de software.
+
+## Formação
+
+**IA para Quem Programa de Verdade** — [curso.dev](https://curso.dev/), por Filipe Deschamps.
+
+## Autoria
+
+**Carolina Maini**
+
+- GitHub: [@CarolMaini](https://github.com/CarolMaini)
+- LinkedIn: [carol-maini](https://www.linkedin.com/in/carol-maini/)
+
+---
+
+*Repositório em evolução, acompanhando o progresso dos estudos.*
