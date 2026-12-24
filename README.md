@@ -37,6 +37,10 @@ Este repositório será atualizado conforme o avanço no curso. Entre os temas e
 
 As ferramentas e tecnologias efetivamente utilizadas serão documentadas junto aos exercícios e experimentos correspondentes.
 
+## Testes
+
+Execute `npm test` para gerar o build de produção, iniciar o servidor e verificar se a home responde com HTTP 200 e exibe “Em Construção”, e se um endereço inexistente responde com HTTP 404. O comando encerra o servidor ao finalizar os testes.
+
 ## Sobre o projeto
 
 Este é um repositório educacional e experimental. O objetivo não é apenas registrar código gerado com IA, mas desenvolver senso crítico para entender as decisões, revisar resultados e utilizar essas ferramentas de forma consciente no processo de engenharia de software.
