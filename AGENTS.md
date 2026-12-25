@@ -57,6 +57,12 @@ When dependencies or framework APIs change, update the lockfile through npm and 
 - Remove temporary debugging code and generated artifacts from source changes.
 - Never commit secrets or environment files containing credentials.
 
+## GitHub Flow
+
+- Before starting work, update `main` from `origin` with a fast-forward-only pull, then create a dedicated branch from that updated `main`.
+- Do not commit work directly to `main`; push the dedicated branch and submit changes through a pull request targeting `main`.
+- After the pull request is merged, delete both the remote branch and its local branch.
+
 ## Validation
 
 Before finishing an implementation, run the smallest relevant validation:
