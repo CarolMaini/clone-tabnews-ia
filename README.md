@@ -43,7 +43,7 @@ Inicie o PostgreSQL com `docker compose up -d` e execute `npm test` para gerar o
 
 ## Banco de dados local
 
-O PostgreSQL 19.0 pode ser executado localmente em um container Docker. Copie `.env.development.example` para `.env.development`, defina uma senha local em `POSTGRES_PASSWORD` e em `DATABASE_URL`, e inicie o serviço:
+O PostgreSQL 19.0 pode ser executado localmente em um container Docker. Copie `.env.development.example` para `.env.development`, defina uma senha local em `POSTGRES_PASSWORD` e inicie o serviço:
 
 ```bash
 cp .env.development.example .env.development
@@ -51,6 +51,8 @@ docker compose up -d
 ```
 
 O serviço fica disponível em `localhost:5432`. Os dados são preservados no volume `postgres_data` mesmo ao parar o container com `docker compose down`. Para apagar o banco local e o volume, use `docker compose down -v`.
+
+Quando `DATABASE_URL` estiver definida, ela tem prioridade sobre as variáveis `POSTGRES_*`. Para bancos remotos, conexões TLS com validação de certificado são habilitadas automaticamente; também é possível configurar `sslmode` na URL ou definir `DATABASE_SSL=true`. As conexões locais não usam SSL por padrão.
 
 ## Sobre o projeto
 

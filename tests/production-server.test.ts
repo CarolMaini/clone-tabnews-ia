@@ -81,6 +81,9 @@ describe("servidor de produção", () => {
         env: {
           ...process.env,
           NODE_ENV: "production",
+          POSTGRES_USER: "invalid_user",
+          POSTGRES_PASSWORD: "invalid_password",
+          POSTGRES_DB: "invalid_database",
           NEXT_TELEMETRY_DISABLED: "1",
         },
         stdio: ["ignore", "pipe", "pipe"],
