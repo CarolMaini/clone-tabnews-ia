@@ -68,6 +68,11 @@ Before finishing an implementation, run the smallest relevant validation:
 
 Do not claim that tests passed if no test command was run.
 
+## End-to-end route tests
+
+- Every route must have an end-to-end test that sends a request to a real Next.js server and exercises the real PostgreSQL database running in Docker. Do not mock the server or database in these tests.
+- Start the local database with `docker compose up -d` before running the end-to-end tests.
+
 ## Next.js documentation
 
 The installed Next.js package is the source of truth for framework behavior in this repository.
